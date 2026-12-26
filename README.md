@@ -7,13 +7,12 @@ Cuma buat belajar. Exploit bukan karya gue, semua dari penulis aslinya.
 ## Isi
 
 - `run.sh` - menu, filter kernel, cek prasyarat
-- `build.sh` - clone source dan build semua jadi statis, tanpa argumen
 - `file/` - binary hasil build
 
 ## Pakai
 
 ```bash
-git clone https://github.com/wongalus7/lpe-hoamhoam && cd lpe-hoamhoam && ./build.sh && ./run.sh
+git clone https://github.com/wongalus7/lpe-hoamhoam && cd lpe-hoamhoam && chmod +x run.sh && chmod +x file/* && ./run.sh
 ```
 
 Kalau binary sudah ada:
@@ -118,14 +117,6 @@ Container:
 `uname -r` diubah jadi angka, dibandingkan sama range tiap entri. Di luar range masuk daftar lewat, alasannya ditulis. Syarat dicek juga, yang gagal ditandai `[!]`.
 
 Sukses dideteksi dari output (`uid=0(root)`, `euid=0`, `root shell`) dan exit code. `124`/`137` dihitung timeout.
-
-## Build
-
-```bash
-./build.sh
-```
-
-Source masuk `.build/` (di-gitignore), binary ke `file/`, log di `.build/*.log`. Mau build ulang satu target: hapus foldernya di `.build/`, jalankan `./build.sh` lagi.
 
 ## Perhatian
 
