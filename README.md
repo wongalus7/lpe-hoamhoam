@@ -1,24 +1,18 @@
 # lpe-hoamhoam
 
-Kumpulan exploit LPE Linux, sudah di-build statis. Jalan lewat menu yang nyocokin versi kernel dulu, jadi yang di luar range otomatis dilewati.
+Kumpulan exploit LPE Linux, sudah di-build statis. Nggak ada compile di target, clone lalu jalan. Menu-nya nyocokin versi kernel dulu, yang di luar range otomatis dilewati.
 
 Cuma buat belajar. Exploit bukan karya gue, semua dari penulis aslinya.
 
 ## Isi
 
 - `run.sh` - menu, filter kernel, cek prasyarat
-- `file/` - binary hasil build
+- `file/` - binary exploit, statis
 
 ## Pakai
 
 ```bash
-git clone https://github.com/wongalus7/lpe-hoamhoam && cd lpe-hoamhoam && chmod +x run.sh && chmod +x file/* && ./run.sh
-```
-
-Kalau binary sudah ada:
-
-```bash
-./run.sh
+git clone https://github.com/wongalus7/lpe-hoamhoam && cd lpe-hoamhoam && chmod +x run.sh file/* && ./run.sh
 ```
 
 Tanpa menu:
@@ -37,9 +31,11 @@ Opsi lain: `--force` (abaikan filter kernel), `--no-tty` (tanpa prompt password)
 
 Timeout 180 detik per exploit, ubah pakai `TIMEOUT=60 ./run.sh`. Ctrl-C sekali lewati, dua kali batal. Kalau root dapat, runner berhenti dan nyetak file setuid baru di `/tmp`, `/var/tmp`, `/dev/shm`.
 
+Kalau muncul `Permission denied`, berarti mode-nya kebuang waktu upload — jalankan `chmod +x run.sh file/*` lalu ulangi.
+
 ## Butuh
 
-Linux x86_64, bash, coreutils. Buat build: git, gcc, make, libc statis, internet. Buat exploit bersudo: akses sudo.
+Linux x86_64, bash, coreutils. Nggak perlu compiler.
 
 Sebagian exploit butuh modul kernel (`nf_tables`, `overlay`, `rds`, `cls_route`, `ip_tables`). Kalau belum ada, entri ditandai `[!]`, tetap bisa dicoba setelah `modprobe`.
 
