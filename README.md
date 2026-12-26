@@ -1,4 +1,4 @@
-# lpe-hoamhoam
+# LPE-HOAMHOAM
 
 Collection of Linux LPE exploits, already built static. No compiling on the target, no runtime dependencies. The menu matches the running kernel first, so anything out of range is skipped automatically.
 
