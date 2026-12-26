@@ -4,10 +4,13 @@ Collection of Linux LPE exploits, already built static. No compiling on the targ
 
 For learning only. The exploits are not mine, they belong to their original authors.
 
+![run.sh menu on a 6.18 kernel, out-of-range entries moved to the skipped list](file/run.sh.jpg)
+
 ## Contents
 
 - `run.sh` - menu, kernel filter, prerequisite checks
 - `file/` - static exploit binaries
+- `file/run.sh.jpg` - menu preview
 
 Two equivalent archives are published at the repo root: `lpe-hoamhoam.tgz` and `lpe-hoamhoam.zip`.
 
