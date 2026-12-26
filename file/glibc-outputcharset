@@ -1,0 +1,5 @@
+#!/bin/sh
+cd "$(dirname "$0")/cve-2026-136270-poc" || exit 1
+make || exit 1
+[ -u /usr/local/bin/pocfmt ] || sudo make install || exit 1
+exec ./poc.sh /usr/local/bin/pocfmt
